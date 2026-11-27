@@ -95,105 +95,127 @@
 <body>
 
   <h1>Chính sách bảo mật</h1>
-  <p class="updated">Cập nhật lần cuối: 28/10/2026</p>
+  <p class="updated">Cập nhật lần cuối: 27/11/2026</p>
 
-  <p><strong>Chii</strong> ("chúng tôi", "ứng dụng", thuộc Colossus) coi trọng quyền riêng tư của bạn. Chính sách bảo mật này mô tả cách chúng tôi thu thập, sử dụng và bảo vệ thông tin khi bạn sử dụng Chii, ứng dụng ghi chi tiêu bằng giọng nói.</p>
+  <p><strong>Chii</strong> ("chúng tôi", "ứng dụng", thuộc Colossus) coi trọng quyền riêng tư của bạn. Chính sách này mô tả Chii, ứng dụng ghi chi tiêu bằng giọng nói, xử lý những dữ liệu nào, gửi đi đâu và bạn có thể yêu cầu gì.</p>
 
   <hr />
 
-  <h2>1. Thông tin chúng tôi xử lý</h2>
-
+  <h2>1. Dữ liệu nằm trên thiết bị của bạn</h2>
   <table>
-    <tr>
-      <th>Loại dữ liệu</th>
-      <th>Mô tả</th>
-    </tr>
+    <tr><th>Loại dữ liệu</th><th>Mô tả</th></tr>
     <tr>
       <td>Giao dịch chi tiêu</td>
-      <td>Nội dung, số tiền, danh mục, ngày và loại (chi hoặc thu) của từng giao dịch bạn ghi. Dữ liệu được lưu trong bộ nhớ ứng dụng trên thiết bị của bạn.</td>
+      <td>Nội dung, số tiền, danh mục, ngày và loại (chi hoặc thu) của từng giao dịch bạn ghi. Danh sách giao dịch chi tiết chỉ được lưu trong bộ nhớ ứng dụng trên thiết bị; chúng tôi không có bản sao của danh sách này.</td>
     </tr>
     <tr>
       <td>Thiết lập ngân sách</td>
-      <td>Thu nhập hàng tháng, chi phí cố định, mục tiêu tiết kiệm và ngày bắt đầu kỳ do bạn nhập khi thiết lập. Dữ liệu được lưu trên thiết bị của bạn.</td>
+      <td>Thu nhập, chi phí cố định, mục tiêu tiết kiệm và ngày bắt đầu kỳ do bạn nhập. Lưu trên thiết bị; với người đã mua Chii Pro, một bản tóm tắt được gửi về máy chủ như mô tả ở mục 2.</td>
     </tr>
     <tr>
       <td>Giọng nói</td>
-      <td>Khi bạn nhấn nút micro, ứng dụng dùng dịch vụ nhận dạng giọng nói của hệ điều hành (trên Android thường do Google cung cấp, trên iOS do Apple cung cấp). Âm thanh được xử lý bởi dịch vụ này theo chính sách của nhà cung cấp. Chii chỉ nhận lại phần văn bản đã nhận dạng, không ghi âm và không lưu âm thanh của bạn.</td>
-    </tr>
-    <tr>
-      <td>Dữ liệu trí tuệ nhân tạo (AI)</td>
-      <td>Văn bản câu nói của bạn được gửi tới Google Gemini API để tách số tiền, danh mục, ngày và loại giao dịch. Để viết lời khuyên ngắn, ứng dụng gửi một bản tóm tắt số liệu (ví dụ tổng chi hôm nay, tổng chi theo danh mục, phần trăm ngân sách đã dùng), không gửi danh sách giao dịch chi tiết kèm ngày giờ cụ thể. Không có tên, email hay mã định danh quảng cáo nào được gửi kèm.</td>
-    </tr>
-    <tr>
-      <td>Thời gian dùng thử</td>
-      <td>Ngày cài đặt được lưu trong kho khóa bảo mật của hệ điều hành (Android Keystore / iOS Keychain) để tính 5 ngày dùng thử. Trên iOS, giá trị này có thể còn lại sau khi gỡ và cài lại ứng dụng.</td>
-    </tr>
-    <tr>
-      <td>Dữ liệu gói Pro & Mua hàng</td>
-      <td>Trạng thái gói Chii Pro và thời hạn đăng ký, quản lý qua RevenueCat và Google Play / Apple App Store. RevenueCat nhận một mã định danh ẩn danh do ứng dụng tạo. Chúng tôi không thu thập hoặc lưu trữ thông tin thẻ ngân hàng của bạn.</td>
+      <td>Khi bạn nhấn nút micro (trong app, trên tiện ích màn hình chính, qua Siri hay nút Tác vụ), ứng dụng dùng dịch vụ nhận dạng giọng nói của hệ điều hành (trên Android thường do Google cung cấp, trên iOS do Apple cung cấp). Chii chỉ nhận lại văn bản đã nhận dạng, không ghi âm và không lưu âm thanh.</td>
     </tr>
   </table>
 
-  <p>Chúng tôi <strong>không</strong> thu thập: dữ liệu vị trí, danh bạ, ảnh, tin nhắn, lịch sử duyệt web hoặc mã định danh quảng cáo. Chii không yêu cầu tạo tài khoản.</p>
+  <h2>2. Dữ liệu được gửi tới máy chủ</h2>
+  <table>
+    <tr><th>Loại dữ liệu</th><th>Mô tả</th></tr>
+    <tr>
+      <td>Phân tích bằng AI</td>
+      <td>Văn bản câu nói của bạn được gửi tới Google Gemini (qua Firebase AI Logic) để tách số tiền, danh mục, ngày và loại giao dịch. Để viết lời khuyên và bản tổng kết theo tuần hoặc kỳ, ứng dụng gửi số liệu tóm tắt (tổng chi, chi theo danh mục, phần trăm ngân sách đã dùng). Không gửi tên hay email.</td>
+    </tr>
+    <tr>
+      <td>Bản ghi thiết bị (dùng thử)</td>
+      <td>Một mã băm một chiều của mã thiết bị, ngày dùng lần đầu, lần dùng gần nhất và phiên bản ứng dụng được lưu trên Google Cloud Firestore để tính 5 ngày dùng thử và tránh lạm dụng dùng thử. Ngày cài đặt cũng được lưu trong kho khóa bảo mật của hệ điều hành (Android Keystore / iOS Keychain).</td>
+    </tr>
+    <tr>
+      <td>Tóm tắt người mua Chii Pro</td>
+      <td>Chỉ khi bạn đã mua Chii Pro, ứng dụng lưu trên Firestore một bản tóm tắt gắn với mã băm thiết bị: nền tảng, phiên bản app, ngôn ngữ, đơn vị tiền, nguồn cài đặt (quảng cáo hoặc kênh nào), gói đã mua, số ngày trước khi mua; thu nhập, chi phí cố định (tổng và loại khoản), mục tiêu tiết kiệm, ngày bắt đầu kỳ; số lần ghi bằng giọng nói, gõ chữ hay nhập tay; và số liệu tổng hợp 30 ngày gần nhất (tổng chi, tổng thu, số ngày có ghi, chi trung bình, tổng chi theo từng danh mục, danh mục chi nhiều nhất). Bản tóm tắt <strong>không</strong> chứa nội dung hay ghi chú của từng giao dịch. Chúng tôi dùng nó để hiểu nhóm người dùng trả phí và cải thiện sản phẩm.</td>
+    </tr>
+    <tr>
+      <td>Góp ý trong app</td>
+      <td>Khi bạn gửi góp ý: nội dung, đánh giá sao, thông tin liên hệ nếu bạn tự nhập, kèm phiên bản app, nền tảng, mã thiết bị, trạng thái Pro và số ngày dùng thử còn lại để chúng tôi hỗ trợ đúng máy của bạn.</td>
+    </tr>
+    <tr>
+      <td>Thống kê sử dụng & lỗi</td>
+      <td>Google Analytics for Firebase ghi các sự kiện sử dụng (ví dụ mở màn hình, ghi chi tiêu, mở trang đăng ký) và một số thuộc tính chung như nguồn cài đặt, khoảng thu nhập (theo nhóm, không phải con số cụ thể), thói quen ghi, số ngày đã dùng, gói đã mua. Firebase Crashlytics nhận báo cáo khi ứng dụng gặp lỗi (loại máy, hệ điều hành, vết lỗi).</td>
+    </tr>
+    <tr>
+      <td>Đo hiệu quả quảng cáo</td>
+      <td>Chii dùng Meta App Events (Facebook) và TikTok Events SDK, cùng Google Play Install Referrer và Apple AdServices, để biết bạn cài app từ quảng cáo nào. Các bên này nhận mã định danh quảng cáo (Advertising ID trên Android; IDFA trên iPhone, chỉ khi bạn cho phép theo dõi), loại máy, phiên bản hệ điều hành và các sự kiện: mở app, hoàn tất thiết lập, bắt đầu dùng thử, đăng ký Chii Pro (gói và giá). Chii <strong>không</strong> gửi nội dung hay số tiền chi tiêu của bạn cho Meta hay TikTok.</td>
+    </tr>
+    <tr>
+      <td>Gói Pro & mua hàng</td>
+      <td>Trạng thái gói Chii Pro và thời hạn đăng ký được quản lý qua RevenueCat và Google Play / Apple App Store. RevenueCat nhận một mã ẩn danh do ứng dụng tạo, mã băm thiết bị, nguồn cài đặt và các thuộc tính chung như ở mục thống kê. Chúng tôi không thu thập hoặc lưu thông tin thẻ ngân hàng.</td>
+    </tr>
+  </table>
 
-  <h2>2. Cách chúng tôi sử dụng thông tin</h2>
+  <p>Chúng tôi <strong>không</strong> thu thập: vị trí, danh bạ, ảnh, tin nhắn, lịch sử duyệt web. Chii không yêu cầu tạo tài khoản và không hiển thị quảng cáo trong ứng dụng.</p>
+
+  <h2>3. Cách chúng tôi sử dụng dữ liệu</h2>
   <ul>
-    <li>Nhận dạng và ghi lại giao dịch bạn nói, kể cả ngày ("hôm qua", "thứ hai tuần trước") và khoản thu như nhặt được, được cho, thưởng.</li>
-    <li>Tính hạn mức chi tiêu trong ngày, ngân sách cả kỳ, mục tiêu tiết kiệm và phân tích theo tuần, tháng ngay trên thiết bị.</li>
-    <li>Tạo lời khuyên ngắn dựa trên số liệu chi tiêu của bạn.</li>
-    <li>Kích hoạt, xác minh và duy trì quyền lợi gói Chii Pro.</li>
+    <li>Nhận dạng và ghi lại giao dịch bạn nói, kể cả ngày ("hôm qua", "thứ hai tuần trước") và khoản thu.</li>
+    <li>Tính hạn mức chi tiêu trong ngày, ngân sách cả kỳ, mục tiêu tiết kiệm và phân tích theo tuần, kỳ.</li>
+    <li>Tạo lời khuyên và bản tổng kết dựa trên số liệu chi tiêu.</li>
+    <li>Tính thời gian dùng thử, kích hoạt và duy trì quyền lợi Chii Pro.</li>
+    <li>Hiểu ai dùng và ai mua Chii, đo hiệu quả quảng cáo, sửa lỗi và cải thiện sản phẩm.</li>
+    <li>Trả lời góp ý của bạn.</li>
   </ul>
-  <p>Chúng tôi <strong>tuyệt đối không bán</strong>, chia sẻ hoặc cho thuê dữ liệu cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích quảng cáo hoặc tiếp thị.</p>
+  <p>Chúng tôi <strong>không bán</strong> dữ liệu cá nhân của bạn. Dữ liệu chi tiêu và thiết lập ngân sách không được chia sẻ với bên quảng cáo.</p>
 
-  <h2>3. Chia sẻ dữ liệu & Dịch vụ đối tác</h2>
-  <p>Chúng tôi chỉ chia sẻ dữ liệu tối thiểu cần thiết với các đối tác sau:</p>
+  <h2>4. Đối tác xử lý dữ liệu</h2>
   <ul>
-    <li><strong>Google Gemini API (Google LLC)</strong> — Phân tích câu nói và tạo lời khuyên chi tiêu. Dữ liệu được xử lý theo điều khoản của Gemini API và Chính sách quyền riêng tư của Google.</li>
-    <li><strong>Dịch vụ nhận dạng giọng nói của hệ điều hành (Google / Apple)</strong> — Chuyển giọng nói thành văn bản.</li>
-    <li><strong>RevenueCat, Inc.</strong> — Quản lý trạng thái gói đăng ký Pro và biên lai giao dịch.</li>
-    <li><strong>Google Play & Apple App Store</strong> — Xử lý toàn bộ giao dịch thanh toán.</li>
+    <li><strong>Google LLC</strong>: Gemini qua Firebase AI Logic, Cloud Firestore, Google Analytics for Firebase, Firebase Crashlytics, Google Play. Chính sách: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
+    <li><strong>Apple Inc.</strong>: nhận dạng giọng nói, Siri, App Store, AdServices.</li>
+    <li><strong>RevenueCat, Inc.</strong>: quản lý gói đăng ký. <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</li>
+    <li><strong>Meta Platforms, Inc.</strong>: đo hiệu quả quảng cáo. <a href="https://www.facebook.com/privacy/policy">facebook.com/privacy/policy</a>.</li>
+    <li><strong>TikTok</strong>: đo hiệu quả quảng cáo. <a href="https://www.tiktok.com/legal/privacy-policy">tiktok.com/legal/privacy-policy</a>.</li>
   </ul>
 
-  <h2>4. Lưu trữ và bảo mật dữ liệu</h2>
-  <p>Dữ liệu chi tiêu và thiết lập của bạn được lưu ngay trên thiết bị. Chii không có máy chủ riêng lưu dữ liệu này và chúng tôi không nhận được bản sao. Dữ liệu gửi tới dịch vụ AI và dịch vụ thanh toán được truyền qua kết nối mã hóa (HTTPS).</p>
+  <h2>5. Lưu trữ và bảo mật</h2>
+  <p>Danh sách giao dịch và thiết lập nằm trên thiết bị của bạn. Dữ liệu gửi đi đều qua kết nối mã hóa (HTTPS). Bản ghi thiết bị, bản tóm tắt người mua và góp ý được lưu trên Google Cloud Firestore; ứng dụng chỉ được ghi, không đọc lại được dữ liệu của người khác. Chúng tôi giữ các bản ghi này khi ứng dụng còn hoạt động hoặc tới khi bạn yêu cầu xóa.</p>
 
-  <h2>5. Quyền riêng tư của trẻ em</h2>
-  <p>Chii là ứng dụng quản lý chi tiêu cá nhân, không hướng tới trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em. Nếu phát hiện trường hợp trẻ em cung cấp thông tin, vui lòng liên hệ để chúng tôi hỗ trợ xử lý.</p>
+  <h2>6. Quyền riêng tư của trẻ em</h2>
+  <p>Chii là ứng dụng quản lý chi tiêu cá nhân cho người từ 18 tuổi, không hướng tới trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin của trẻ em. Nếu phát hiện trường hợp như vậy, vui lòng liên hệ để chúng tôi xóa.</p>
 
-  <h2>6. Quyền của bạn & Yêu cầu xóa dữ liệu</h2>
+  <h2>7. Quyền của bạn</h2>
   <ul>
-    <li><strong>Xem và chỉnh sửa:</strong> Xem lại, thêm hoặc xóa từng giao dịch của bất kỳ ngày nào, và đổi thiết lập ngân sách bất cứ lúc nào trong ứng dụng.</li>
-    <li><strong>Xóa toàn bộ dữ liệu:</strong> Vì dữ liệu nằm trên thiết bị, bạn có thể xóa tất cả bằng cách xóa dữ liệu ứng dụng trong cài đặt hệ điều hành hoặc gỡ cài đặt ứng dụng.</li>
-    <li><strong>Thu hồi quyền micro:</strong> Quyền micro chỉ được dùng khi bạn chủ động nhấn nói và có thể tắt trong cài đặt thiết bị.</li>
-    <li><strong>Dữ liệu do bên thứ ba xử lý:</strong> Với Google và RevenueCat, vui lòng xem chính sách của họ hoặc liên hệ chúng tôi để được hỗ trợ.</li>
+    <li><strong>Xem và chỉnh sửa:</strong> xem, thêm hoặc xóa từng giao dịch và đổi thiết lập ngân sách bất cứ lúc nào trong ứng dụng.</li>
+    <li><strong>Xóa dữ liệu trên thiết bị:</strong> xóa dữ liệu ứng dụng trong cài đặt hệ điều hành hoặc gỡ cài đặt.</li>
+    <li><strong>Xóa dữ liệu trên máy chủ:</strong> gửi yêu cầu qua mục Góp ý trong ứng dụng (để chúng tôi biết đúng thiết bị) hoặc qua email bên dưới. Chúng tôi sẽ xóa bản ghi thiết bị, bản tóm tắt người mua và góp ý gắn với thiết bị của bạn trong vòng 30 ngày.</li>
+    <li><strong>Tắt theo dõi quảng cáo:</strong> iPhone: Cài đặt &gt; Quyền riêng tư &amp; Bảo mật &gt; Theo dõi. Android: Cài đặt &gt; Google &gt; Quảng cáo &gt; Xóa mã quảng cáo.</li>
+    <li><strong>Thu hồi quyền micro:</strong> có thể tắt bất cứ lúc nào trong cài đặt thiết bị.</li>
   </ul>
-
-  <h2>7. Cookie và công nghệ theo dõi</h2>
-  <p>Chii là ứng dụng di động nguyên bản, không sử dụng cookie trình duyệt và không tích hợp bất kỳ mạng lưới quảng cáo hay công cụ theo dõi hành vi người dùng nào.</p>
 
   <h2>8. Thay đổi chính sách</h2>
-  <p>Chúng tôi có thể cập nhật Chính sách bảo mật này khi có tính năng mới hoặc thay đổi quy định. Mọi thay đổi sẽ được cập nhật công khai tại trang này kèm ngày sửa đổi gần nhất.</p>
+  <p>Chúng tôi có thể cập nhật chính sách này khi có tính năng mới hoặc thay đổi quy định. Mọi thay đổi được đăng tại trang này kèm ngày cập nhật.</p>
 
-  <h2>9. Thông tin liên hệ</h2>
-  <p>Nếu bạn có câu hỏi, góp ý hoặc yêu cầu liên quan đến quyền riêng tư và dữ liệu cá nhân, vui lòng liên hệ:</p>
+  <h2>9. Liên hệ</h2>
   <ul>
     <li>Email: <a href="mailto:contact.vietle@gmail.com">contact.vietle@gmail.com</a></li>
   </ul>
 
   <hr />
 
-  <h1>Privacy Policy (English summary)</h1>
-  <p class="updated">Last updated: 21/10/2026</p>
+  <h1>Privacy Policy (English)</h1>
+  <p class="updated">Last updated: 27/11/2026</p>
 
-  <p><strong>Chii</strong> (part of Colossus) is a voice expense tracker.</p>
+  <p><strong>Chii</strong> (part of Colossus) is a voice expense tracker. No account is required and the app shows no ads.</p>
   <ul>
-    <li><strong>Stored on your device:</strong> your transactions and budget settings stay on your phone. Chii has no servers of its own for this data and requires no account.</li>
-    <li><strong>Voice:</strong> speech recognition is performed by your operating system's service (Google on most Android devices, Apple on iOS). Chii only receives the recognized text and does not record or store audio.</li>
-    <li><strong>AI:</strong> the text of what you say, and a summary of spending figures used to write tips, are sent to the Google Gemini API. No name, email or advertising ID is sent.</li>
-    <li><strong>Subscriptions:</strong> payments are handled by Google Play / Apple. RevenueCat receives an anonymous app-generated ID and your subscription status. Chii never sees your card details.</li>
-    <li><strong>We do not:</strong> show ads, use advertising trackers, sell your data, or collect location, contacts or photos.</li>
-    <li><strong>Deletion:</strong> delete individual transactions in the app, or clear the app's data / uninstall to remove everything.</li>
-    <li><strong>Children:</strong> Chii is not directed to children under 13.</li>
+    <li><strong>On your device:</strong> your list of transactions and your budget settings. We have no copy of your transaction list.</li>
+    <li><strong>Voice:</strong> speech recognition is done by your operating system (Google on most Android phones, Apple on iPhone), including when you start Chii from the home-screen widget, Siri or the Action button. Chii receives text only and never records audio.</li>
+    <li><strong>AI:</strong> what you say, and spending summaries used for tips and weekly/period recaps, are sent to Google Gemini via Firebase AI Logic. No name or email is sent.</li>
+    <li><strong>Device record:</strong> a one-way hash of the device ID, first/last seen dates and app version are stored in Google Cloud Firestore to run the 5-day trial.</li>
+    <li><strong>Subscriber summary:</strong> only if you buy Chii Pro, a summary linked to the hashed device ID is stored in Firestore: platform, app version, language, currency, install source, plan, days before purchase, income, fixed costs, savings goal, cycle start day, how you log entries, and last-30-day totals (spent, income, active days, per-category totals). It never contains the text or notes of individual transactions. We use it to understand paying users and improve the product.</li>
+    <li><strong>Feedback:</strong> what you write, your rating, optional contact details, plus app version, platform, device ID, Pro status and trial days left.</li>
+    <li><strong>Analytics and crashes:</strong> Google Analytics for Firebase (usage events and broad properties such as install source and income range) and Firebase Crashlytics (crash reports).</li>
+    <li><strong>Ad measurement:</strong> Meta App Events, TikTok Events SDK, Google Play Install Referrer and Apple AdServices receive the advertising ID (IDFA only if you allow tracking), device model, OS version and events such as app open, setup done, trial start and subscription (plan and price). Your spending is never sent to Meta or TikTok.</li>
+    <li><strong>Subscriptions:</strong> handled by Google Play / Apple and RevenueCat, which receives an anonymous app ID, the hashed device ID and the broad properties above. We never see card details.</li>
+    <li><strong>We do not:</strong> sell your data, or collect location, contacts, photos or messages.</li>
+    <li><strong>Deletion:</strong> clear the app's data or uninstall to remove on-device data. To delete server-side records, ask through in-app Feedback or email us; we delete them within 30 days.</li>
+    <li><strong>Opt out of ad tracking:</strong> iPhone Settings &gt; Privacy &amp; Security &gt; Tracking; Android Settings &gt; Google &gt; Ads &gt; Delete advertising ID.</li>
+    <li><strong>Children:</strong> Chii is for adults and not directed to children under 13.</li>
     <li><strong>Contact:</strong> <a href="mailto:contact.vietle@gmail.com">contact.vietle@gmail.com</a></li>
   </ul>
 
