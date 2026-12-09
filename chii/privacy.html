@@ -95,7 +95,7 @@
 <body>
 
   <h1>Chính sách bảo mật</h1>
-  <p class="updated">Cập nhật lần cuối: 27/11/2026</p>
+  <p class="updated">Cập nhật lần cuối: 09/12/2026</p>
 
   <p><strong>Chii</strong> ("chúng tôi", "ứng dụng", thuộc Colossus) coi trọng quyền riêng tư của bạn. Chính sách này mô tả Chii, ứng dụng ghi chi tiêu bằng giọng nói, xử lý những dữ liệu nào, gửi đi đâu và bạn có thể yêu cầu gì.</p>
 
@@ -123,7 +123,7 @@
     <tr><th>Loại dữ liệu</th><th>Mô tả</th></tr>
     <tr>
       <td>Phân tích bằng AI</td>
-      <td>Văn bản câu nói của bạn được gửi tới Google Gemini (qua Firebase AI Logic) để tách số tiền, danh mục, ngày và loại giao dịch. Để viết lời khuyên và bản tổng kết theo tuần hoặc kỳ, ứng dụng gửi số liệu tóm tắt (tổng chi, chi theo danh mục, phần trăm ngân sách đã dùng). Không gửi tên hay email.</td>
+      <td>Văn bản câu nói của bạn, hoặc ảnh hóa đơn bạn chụp, được gửi tới Google Gemini (qua Firebase AI Logic) để tách số tiền, danh mục, ngày và loại giao dịch. Để viết lời khuyên và bản tổng kết theo tuần hoặc kỳ, ứng dụng gửi số liệu tóm tắt (tổng chi, chi theo danh mục, phần trăm ngân sách đã dùng). Không gửi tên hay email.</td>
     </tr>
     <tr>
       <td>Bản ghi thiết bị (dùng thử)</td>
@@ -132,6 +132,14 @@
     <tr>
       <td>Tóm tắt người mua Chii Pro</td>
       <td>Chỉ khi bạn đã mua Chii Pro, ứng dụng lưu trên Firestore một bản tóm tắt gắn với mã băm thiết bị: nền tảng, phiên bản app, ngôn ngữ, đơn vị tiền, nguồn cài đặt (quảng cáo hoặc kênh nào), gói đã mua, số ngày trước khi mua; thu nhập, chi phí cố định (tổng và loại khoản), mục tiêu tiết kiệm, ngày bắt đầu kỳ; số lần ghi bằng giọng nói, gõ chữ hay nhập tay; và số liệu tổng hợp 30 ngày gần nhất (tổng chi, tổng thu, số ngày có ghi, chi trung bình, tổng chi theo từng danh mục, danh mục chi nhiều nhất). Bản tóm tắt <strong>không</strong> chứa nội dung hay ghi chú của từng giao dịch. Chúng tôi dùng nó để hiểu nhóm người dùng trả phí và cải thiện sản phẩm.</td>
+    </tr>
+    <tr>
+      <td>Ảnh hóa đơn</td>
+      <td>Chỉ khi bạn dùng tính năng chụp hóa đơn: ảnh bạn chụp hoặc chọn được thu nhỏ (cạnh dài tối đa 1600 px, định dạng JPEG), lưu trong ứng dụng cùng khoản chi, và tải lên Firebase Cloud Storage (máy chủ đặt tại Mỹ) trong thư mục gắn với mã băm thiết bị. Chỉ ảnh hóa đơn được tải lên, Chii không truy cập các ảnh khác trong thư viện. Ứng dụng chỉ được tải ảnh lên, không đọc hay ghi đè được ảnh đã lưu. Chúng tôi lưu ảnh để có bản sao hóa đơn và cải thiện việc đọc hóa đơn.</td>
+    </tr>
+    <tr>
+      <td>Thông báo</td>
+      <td>Để gửi thông báo đẩy, ứng dụng dùng Firebase Cloud Messaging (qua Apple Push Notification service trên iPhone). Mã nhận thông báo của máy được lưu trên Firestore cùng mã băm thiết bị, nền tảng, ngôn ngữ, phiên bản app, trạng thái Chii Pro và thời điểm cập nhật, để gửi tin theo ngôn ngữ, phiên bản hoặc tới đúng thiết bị. Ứng dụng cũng đăng ký nhận tin theo nhóm ngôn ngữ và nền tảng. Nội dung thông báo chỉ là tin tức và giới thiệu tính năng của Chii.</td>
     </tr>
     <tr>
       <td>Góp ý trong app</td>
@@ -151,42 +159,43 @@
     </tr>
   </table>
 
-  <p>Chúng tôi <strong>không</strong> thu thập: vị trí, danh bạ, ảnh, tin nhắn, lịch sử duyệt web. Chii không yêu cầu tạo tài khoản và không hiển thị quảng cáo trong ứng dụng.</p>
+  <p>Chúng tôi <strong>không</strong> thu thập: vị trí, danh bạ, tin nhắn, lịch sử duyệt web, hay ảnh nào khác ngoài ảnh hóa đơn bạn tự chọn gửi. Chii không yêu cầu tạo tài khoản và không hiển thị quảng cáo trong ứng dụng.</p>
 
   <h2>3. Cách chúng tôi sử dụng dữ liệu</h2>
   <ul>
-    <li>Nhận dạng và ghi lại giao dịch bạn nói, kể cả ngày ("hôm qua", "thứ hai tuần trước") và khoản thu.</li>
+    <li>Nhận dạng và ghi lại giao dịch bạn nói hoặc chụp từ hóa đơn, kể cả ngày ("hôm qua", "thứ hai tuần trước") và khoản thu.</li>
     <li>Tính hạn mức chi tiêu trong ngày, ngân sách cả kỳ, mục tiêu tiết kiệm và phân tích theo tuần, kỳ.</li>
     <li>Tạo lời khuyên và bản tổng kết dựa trên số liệu chi tiêu.</li>
     <li>Tính thời gian dùng thử, kích hoạt và duy trì quyền lợi Chii Pro.</li>
     <li>Hiểu ai dùng và ai mua Chii, đo hiệu quả quảng cáo, sửa lỗi và cải thiện sản phẩm.</li>
+    <li>Gửi thông báo về tính năng mới và thay đổi quan trọng của Chii.</li>
     <li>Trả lời góp ý của bạn.</li>
   </ul>
   <p>Chúng tôi <strong>không bán</strong> dữ liệu cá nhân của bạn. Dữ liệu chi tiêu và thiết lập ngân sách không được chia sẻ với bên quảng cáo.</p>
 
   <h2>4. Đối tác xử lý dữ liệu</h2>
   <ul>
-    <li><strong>Google LLC</strong>: Gemini qua Firebase AI Logic, Cloud Firestore, Google Analytics for Firebase, Firebase Crashlytics, Google Play. Chính sách: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
-    <li><strong>Apple Inc.</strong>: nhận dạng giọng nói, Siri, App Store, AdServices.</li>
+    <li><strong>Google LLC</strong>: Gemini qua Firebase AI Logic, Cloud Firestore, Firebase Cloud Storage, Firebase Cloud Messaging, Google Analytics for Firebase, Firebase Crashlytics, Google Play. Chính sách: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</li>
+    <li><strong>Apple Inc.</strong>: nhận dạng giọng nói, Siri, App Store, AdServices, Apple Push Notification service.</li>
     <li><strong>RevenueCat, Inc.</strong>: quản lý gói đăng ký. <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</li>
     <li><strong>Meta Platforms, Inc.</strong>: đo hiệu quả quảng cáo. <a href="https://www.facebook.com/privacy/policy">facebook.com/privacy/policy</a>.</li>
     <li><strong>TikTok</strong>: đo hiệu quả quảng cáo. <a href="https://www.tiktok.com/legal/privacy-policy">tiktok.com/legal/privacy-policy</a>.</li>
   </ul>
 
   <h2>5. Lưu trữ và bảo mật</h2>
-  <p>Danh sách giao dịch và thiết lập nằm trên thiết bị của bạn. Dữ liệu gửi đi đều qua kết nối mã hóa (HTTPS). Bản ghi thiết bị, bản tóm tắt người mua và góp ý được lưu trên Google Cloud Firestore; ứng dụng chỉ được ghi, không đọc lại được dữ liệu của người khác. Chúng tôi giữ các bản ghi này khi ứng dụng còn hoạt động hoặc tới khi bạn yêu cầu xóa.</p>
+  <p>Danh sách giao dịch và thiết lập nằm trên thiết bị của bạn. Dữ liệu gửi đi đều qua kết nối mã hóa (HTTPS). Bản ghi thiết bị, bản tóm tắt người mua, mã nhận thông báo và góp ý được lưu trên Google Cloud Firestore, ảnh hóa đơn được lưu trên Firebase Cloud Storage; ứng dụng chỉ được ghi, không đọc lại được dữ liệu của người khác. Chúng tôi giữ các bản ghi này khi ứng dụng còn hoạt động hoặc tới khi bạn yêu cầu xóa.</p>
 
   <h2>6. Quyền riêng tư của trẻ em</h2>
   <p>Chii là ứng dụng quản lý chi tiêu cá nhân cho người từ 18 tuổi, không hướng tới trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin của trẻ em. Nếu phát hiện trường hợp như vậy, vui lòng liên hệ để chúng tôi xóa.</p>
 
   <h2 id="delete-data">7. Quyền của bạn & xóa dữ liệu</h2>
-  <p>Yêu cầu xóa dữ liệu của Chii: mở Chii → Cài đặt → Góp ý, ghi "Xóa dữ liệu của tôi" và gửi (ứng dụng tự đính kèm mã thiết bị), hoặc email tới contact.vietle@gmail.com. Chúng tôi xóa bản ghi thiết bị, bản tóm tắt người mua và các góp ý gắn với thiết bị trong vòng 30 ngày. Thông tin gói đăng ký do Google Play / Apple / RevenueCat giữ theo quy định thanh toán của họ; thống kê Firebase Analytics tự xóa sau thời hạn lưu của Google Analytics. Dữ liệu chi tiêu trên máy bạn xóa bằng cách xóa dữ liệu ứng dụng hoặc gỡ cài đặt.</p>
+  <p>Yêu cầu xóa dữ liệu của Chii: mở Chii → Cài đặt → Góp ý, ghi "Xóa dữ liệu của tôi" và gửi (ứng dụng tự đính kèm mã thiết bị), hoặc email tới contact.vietle@gmail.com. Chúng tôi xóa bản ghi thiết bị, bản tóm tắt người mua, mã nhận thông báo, ảnh hóa đơn và các góp ý gắn với thiết bị trong vòng 30 ngày. Thông tin gói đăng ký do Google Play / Apple / RevenueCat giữ theo quy định thanh toán của họ; thống kê Firebase Analytics tự xóa sau thời hạn lưu của Google Analytics. Dữ liệu chi tiêu trên máy bạn xóa bằng cách xóa dữ liệu ứng dụng hoặc gỡ cài đặt.</p>
   <ul>
     <li><strong>Xem và chỉnh sửa:</strong> xem, thêm hoặc xóa từng giao dịch và đổi thiết lập ngân sách bất cứ lúc nào trong ứng dụng.</li>
     <li><strong>Xóa dữ liệu trên thiết bị:</strong> xóa dữ liệu ứng dụng trong cài đặt hệ điều hành hoặc gỡ cài đặt.</li>
-    <li><strong>Xóa dữ liệu trên máy chủ:</strong> gửi yêu cầu qua mục Góp ý trong ứng dụng (để chúng tôi biết đúng thiết bị) hoặc qua email bên dưới. Chúng tôi sẽ xóa bản ghi thiết bị, bản tóm tắt người mua và góp ý gắn với thiết bị của bạn trong vòng 30 ngày.</li>
+    <li><strong>Xóa dữ liệu trên máy chủ:</strong> gửi yêu cầu qua mục Góp ý trong ứng dụng (để chúng tôi biết đúng thiết bị) hoặc qua email bên dưới. Chúng tôi sẽ xóa bản ghi thiết bị, bản tóm tắt người mua, mã nhận thông báo, ảnh hóa đơn và góp ý gắn với thiết bị của bạn trong vòng 30 ngày.</li>
     <li><strong>Tắt theo dõi quảng cáo:</strong> iPhone: Cài đặt &gt; Quyền riêng tư &amp; Bảo mật &gt; Theo dõi. Android: Cài đặt &gt; Google &gt; Quảng cáo &gt; Xóa mã quảng cáo.</li>
-    <li><strong>Thu hồi quyền micro:</strong> có thể tắt bất cứ lúc nào trong cài đặt thiết bị.</li>
+    <li><strong>Thu hồi quyền micro, máy ảnh, ảnh và thông báo:</strong> có thể tắt bất cứ lúc nào trong cài đặt thiết bị.</li>
   </ul>
 
   <h2>8. Thay đổi chính sách</h2>
@@ -200,22 +209,25 @@
   <hr />
 
   <h1>Privacy Policy (English)</h1>
-  <p class="updated">Last updated: 27/11/2026</p>
+  <p class="updated">Last updated: 09/12/2026</p>
 
   <p><strong>Chii</strong> (part of Colossus) is a voice expense tracker. No account is required and the app shows no ads.</p>
   <ul>
     <li><strong>On your device:</strong> your list of transactions and your budget settings. We have no copy of your transaction list.</li>
     <li><strong>Voice:</strong> speech recognition is done by your operating system (Google on most Android phones, Apple on iPhone), including when you start Chii from the home-screen widget, Siri or the Action button. Chii receives text only and never records audio.</li>
-    <li><strong>AI:</strong> what you say, and spending summaries used for tips and weekly/period recaps, are sent to Google Gemini via Firebase AI Logic. No name or email is sent.</li>
+    <li><strong>AI:</strong> what you say, receipt photos you take, and spending summaries used for tips and weekly/period recaps, are sent to Google Gemini via Firebase AI Logic. No name or email is sent.</li>
     <li><strong>Device record:</strong> a one-way hash of the device ID, first/last seen dates and app version are stored in Google Cloud Firestore to run the 5-day trial.</li>
     <li><strong>Subscriber summary:</strong> only if you buy Chii Pro, a summary linked to the hashed device ID is stored in Firestore: platform, app version, language, currency, install source, plan, days before purchase, income, fixed costs, savings goal, cycle start day, how you log entries, and last-30-day totals (spent, income, active days, per-category totals). It never contains the text or notes of individual transactions. We use it to understand paying users and improve the product.</li>
+    <li><strong>Receipt photos:</strong> only if you use receipt capture. The photo you take or pick is resized (longest side up to 1600 px, JPEG), kept in the app with the entry, and uploaded to Firebase Cloud Storage (servers in the US) in a folder tied to the hashed device ID. Only receipt photos are uploaded; Chii does not access the rest of your photo library. The app can only upload, never read back or overwrite stored photos. We keep them as a copy of the receipt and to improve receipt reading.</li>
+    <li><strong>Notifications:</strong> push notifications go through Firebase Cloud Messaging (and Apple Push Notification service on iPhone). The device's notification token is stored in Firestore with the hashed device ID, platform, language, app version, Pro status and update time, so news can be sent by language, version or to a single device. The app also subscribes to language and platform topics. Notifications carry Chii news and feature introductions only.</li>
     <li><strong>Feedback:</strong> what you write, your rating, optional contact details, plus app version, platform, device ID, Pro status and trial days left.</li>
     <li><strong>Analytics and crashes:</strong> Google Analytics for Firebase (usage events and broad properties such as install source and income range) and Firebase Crashlytics (crash reports).</li>
     <li><strong>Ad measurement:</strong> Meta App Events, TikTok Events SDK, Google Play Install Referrer and Apple AdServices receive the advertising ID (IDFA only if you allow tracking), device model, OS version and events such as app open, setup done, trial start and subscription (plan and price). Your spending is never sent to Meta or TikTok.</li>
     <li><strong>Subscriptions:</strong> handled by Google Play / Apple and RevenueCat, which receives an anonymous app ID, the hashed device ID and the broad properties above. We never see card details.</li>
-    <li><strong>We do not:</strong> sell your data, or collect location, contacts, photos or messages.</li>
-    <li id="delete-data-en"><strong>Deletion (Chii):</strong> in Chii open Settings → Feedback, write "Delete my data" and send (the device ID is attached automatically), or email contact.vietle@gmail.com. We delete the device record, subscriber summary and feedback tied to your device within 30 days; subscription records stay with Google Play / Apple / RevenueCat under their billing rules. Clear the app's data or uninstall to remove on-device data. </li>
+    <li><strong>We do not:</strong> sell your data, or collect location, contacts, messages, or any photo other than receipts you choose to send.</li>
+    <li id="delete-data-en"><strong>Deletion (Chii):</strong> in Chii open Settings → Feedback, write "Delete my data" and send (the device ID is attached automatically), or email contact.vietle@gmail.com. We delete the device record, subscriber summary, notification token, receipt photos and feedback tied to your device within 30 days; subscription records stay with Google Play / Apple / RevenueCat under their billing rules. Clear the app's data or uninstall to remove on-device data. </li>
     <li><strong>Opt out of ad tracking:</strong> iPhone Settings &gt; Privacy &amp; Security &gt; Tracking; Android Settings &gt; Google &gt; Ads &gt; Delete advertising ID.</li>
+    <li><strong>Permissions:</strong> microphone, camera, photos and notifications can be turned off at any time in your device settings.</li>
     <li><strong>Children:</strong> Chii is for adults and not directed to children under 13.</li>
     <li><strong>Contact:</strong> <a href="mailto:contact.vietle@gmail.com">contact.vietle@gmail.com</a></li>
   </ul>
